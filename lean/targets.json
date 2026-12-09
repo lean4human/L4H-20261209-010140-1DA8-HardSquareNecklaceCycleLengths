@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-010140-1DA8-HardSquareNecklaceCycleLengths",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a positive even integer and $k$ a positive integer. In the directed graph $\\operatorname{Neck}(k,n)$ defined below, does the length of every directed cycle divide $n-3k$? Equivalently, does $T^{n-3k}$ return every legal $(k,n)$-necklace to its isometry class?",
+          "title": "Adamaszek’s Conjecture 7.4 on the lengths of hard-square necklace cycles",
+          "value": "The conjecture supplies the common return time $n-3k$ for the necklace dynamics. In the source, Theorem 7.5 relates common multiples of necklace cycle lengths to denominators of the pattern generating functions, and Theorem 7.6 derives Conjecture 1.4 from Conjecture 7.4."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正偶数，$k$ 为正整数。在下文定义的有向图 $\\operatorname{Neck}(k,n)$ 中，每个有向循环的长度是否都整除 $n-3k$？等价地，对每条合法的 $(k,n)$ 项链，$T^{n-3k}$ 是否都将它送回其等距类？",
+          "title": "Adamaszek 猜想 7.4：硬方格项链的循环长度",
+          "value": "此猜想给出项链动力系统的共同返回时间 $n-3k$。原文定理 7.5 将项链循环长度的公倍数与模式生成函数的分母联系起来，定理 7.6 从猜想 7.4 推出猜想 1.4。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michal Adamaszek"
+        ],
+        "locator": "Section 7, Conjecture 7.4, p. 14, with the necklace definition on pp. 12–13 and Definition 7.1 and Lemma 7.2 on pp. 13–14.",
+        "path": "README.md",
+        "prior_credit": "Michal Adamaszek posed Conjecture 7.4 and reported experimental checks for even n ≤ 36. TrureTuring resolves the full conjecture in the affirmative in HardSquareNecklacePeriod.result at commit 780a0667dd08f5c8c192a3aac162200c3af08b9a. The repository Blueprint records the resolution and outlines the proof. The Lean theorem gives the stated return up to a circle isometry and constructs a rotation as witness.",
+        "revision": "1ea6c08745f06f90a6d4346e5459a312dc670dd2",
+        "sha256": "a3bbadf6b29937aaefca14918626e099f8e61327a8cb68828fb8512484b49e7b"
+      },
+      "state": "preparing",
+      "target_digest": "77a597bf0b0e670d8ff27f67b7279a66a96d6761fbcbe93f0c4cb070d28424ec"
+    }
+  }
 }
