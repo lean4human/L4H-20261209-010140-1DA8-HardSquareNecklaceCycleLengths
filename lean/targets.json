@@ -24,6 +24,30 @@
           "value": "此猜想给出项链动力系统的共同返回时间 $n-3k$。原文定理 7.5 将项链循环长度的公倍数与模式生成函数的分母联系起来，定理 7.6 从猜想 7.4 推出猜想 1.4。"
         }
       },
+      "review": {
+        "boundary_cases": "Lemma 7.2 gives the least circumference n=4*k for any positive k. If n<4*k the graph is empty. At n=4*k the alternating gaps three and one give the single loop of Lemma 7.3.",
+        "correspondence": {
+          "conclusion": "The n−3*k iterate of necklaceT sends each legal configuration to a dihedral image of itself, expressing return to the same source vertex.",
+          "correspondence": "Integral gaps let a chosen stone be rotated to the origin and the circle be represented in ZMod n. Lean includes the wraparound arc and both types of isometry and models all three stages of the step. By Lemma 7.2 a vertex returns after L steps exactly when its directed cycle length divides L.",
+          "definitions": "A legal necklace has 2*k distinct stones, signed tangent vectors of lengths one or two, and the alternating clockwise gap rules of pp. 12–13. Definition 7.1 takes circle isometry classes as vertices, with the edge induced by simultaneous JUMP, TURN, and FIX.",
+          "hypotheses": "n is a positive even integer and k is any positive integer. Even n and 1 ≤ k are explicit in Lean, and 0 < n and legality are in IsNecklace. Legal configurations exist exactly for 1 ≤ k ≤ n/4.",
+          "reviewer": "site-review-PQ2_0OM0ovgxBb6RdD5QcjP49QwmJ1VubvMj9-Xixro",
+          "scope": "The full Conjecture 7.4 for every positive even circumference and every positive k. Theorem 7.6 supplies a separate implication to the two generating-function identities of Conjecture 1.4.",
+          "source_statement": "Section 7, Conjecture 7.4, p. 14 of arXiv:1202.1655v2 states that the length of every cycle in Neck(k,n) divides n−3k and gives T^(n−3k)N=N on necklace classes as its equivalent form."
+        },
+        "dependencies": "The frozen target imports three Mathlib modules. Adamaszek’s Definition 7.1 and Lemma 7.2 identify the quotient vertices and their disjoint directed cycles. The complete later Lean proof is TrureTuring’s HardSquareNecklacePeriod.result at 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+        "domains": "Natural circumference n and half-count k, finite modular sites ZMod n, and four signed vector values. The conclusion concerns equivalence under all circle isometries.",
+        "evidence": {
+          "audit_sha256": "13dd1cd2e897e72132debea9f0a4ef2100d6b28bbc250145f959ce1cbcd3650d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "05d5d6609324752d2c6da14e9bf376920215fb41bd04048243f076793fe9ee18"
+        },
+        "nonvacuity": "For every feasible n,k, set all vector lengths to one and alternate facing gaps three with away-facing gaps one, adding the even excess n−4*k to one away-facing gap.",
+        "preparer": "site-publication-1ea6c08745f06f90a6d4346e5459a312dc670dd2",
+        "reviewer": "site-review-PQ2_0OM0ovgxBb6RdD5QcjP49QwmJ1VubvMj9-Xixro",
+        "source_sha256": "a3bbadf6b29937aaefca14918626e099f8e61327a8cb68828fb8512484b49e7b",
+        "target_digest": "77a597bf0b0e670d8ff27f67b7279a66a96d6761fbcbe93f0c4cb070d28424ec"
+      },
       "source": {
         "authors": [
           "Michal Adamaszek"
@@ -34,7 +58,7 @@
         "revision": "1ea6c08745f06f90a6d4346e5459a312dc670dd2",
         "sha256": "a3bbadf6b29937aaefca14918626e099f8e61327a8cb68828fb8512484b49e7b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "77a597bf0b0e670d8ff27f67b7279a66a96d6761fbcbe93f0c4cb070d28424ec"
     }
   }
