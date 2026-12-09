@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When 4*k > n, the legal domain is empty by Lemma 7.2. The source’s positive range excludes n = 0 and k = 0.",
+      "clause": "domain-and-stones",
+      "conclusion": "The target ranges over all source configurations after choosing an occupied point as origin.",
+      "definitions": "Config n is ZMod n → Option Vec. The four constructors encode exactly the two lengths and two directions. IsNecklace requires 0 < n and support of cardinality 2*k, so each stone has a distinct site.",
+      "dependencies": "The frozen target imports three Mathlib modules. Adamaszek’s Definition 7.1 and Lemma 7.2 identify the quotient vertices and their disjoint directed cycles. The complete later Lean proof is TrureTuring’s HardSquareNecklacePeriod.result at 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+      "hypotheses": "Section 7 starts with positive even n and positive k. The circumference positivity is enforced inside IsNecklace.",
+      "nonvacuity": "For k = 1 and n = 4, stones at sites 0 and 3 with vectors +1 and −1 have the required gaps 3 and 1.",
+      "quantifiers": "Every positive even circumference, every positive k, and every legal configuration are quantified.",
+      "scope_and_credit": "Michał Adamaszek proposed Conjecture 7.4 and reported experimental verification for even n ≤ 36 in arXiv:1202.1655v2. The Omega Institute’s TrureTuring project proved the full return theorem in the pinned Lean declaration HardSquareNecklacePeriod.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With two stones, both directed complementary arcs are checked. Each alternating pair of gaps contributes at least four.",
+      "clause": "consecutive-pair-rules",
+      "conclusion": "Each gap is an integer. Moving one stone to the origin therefore represents every continuous-circle configuration using integer residues.",
+      "definitions": "Consecutive uses the clockwise residue of q−p and absence of any occupied site in its open arc, including across the origin.",
+      "dependencies": "The frozen target imports three Mathlib modules. Adamaszek’s Definition 7.1 and Lemma 7.2 identify the quotient vertices and their disjoint directed cycles. The complete later Lean proof is TrureTuring’s HardSquareNecklacePeriod.result at 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+      "hypotheses": "Positive gaps alternate negative–positive and positive–negative. The former have odd distance. The latter have odd distance plus both lengths, minimum distance three, and lengths one at distance three.",
+      "nonvacuity": "Alternating gaps three and one with unit vectors give a legal configuration at n = 4*k. Surplus even length can be added to an away-facing gap.",
+      "quantifiers": "IsNecklace checks every ordered consecutive pair and its two vectors.",
+      "scope_and_credit": "Michał Adamaszek proposed Conjecture 7.4 and reported experimental verification for even n ≤ 36 in arXiv:1202.1655v2. The Omega Institute’s TrureTuring project proved the full return theorem in the pinned Lean declaration HardSquareNecklacePeriod.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The periodic lift includes the arc through the origin and the two-stone case.",
+      "clause": "jump-and-turn",
+      "conclusion": "Classical.choose is applied to unique inflow on legal configurations, and empty arrival sites remain unoccupied.",
+      "definitions": "jumpTurn finds the source stone modulo n, then Vec.turn applies −2↦1, −1↦2, 1↦−2, 2↦−1.",
+      "dependencies": "The frozen target imports three Mathlib modules. Adamaszek’s Definition 7.1 and Lemma 7.2 identify the quotient vertices and their disjoint directed cycles. The complete later Lean proof is TrureTuring’s HardSquareNecklacePeriod.result at 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+      "hypotheses": "The gap rules force each lifted adjacent gap after the jump to be positive. They preserve the cyclic order and make all arrival sites distinct.",
+      "nonvacuity": "The facing pair with distance three and two unit vectors has distance one after the jump, so the stones remain distinct.",
+      "quantifiers": "Every arrival site is determined from the original configuration in a single simultaneous step.",
+      "scope_and_credit": "Michał Adamaszek proposed Conjecture 7.4 and reported experimental verification for even n ≤ 36 in arXiv:1202.1655v2. The Omega Institute’s TrureTuring project proved the full return theorem in the pinned Lean declaration HardSquareNecklacePeriod.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least feasible circumference is four, so the residues p and p±3 are distinct.",
+      "clause": "simultaneous-fix",
+      "conclusion": "The modular test finds exactly the facing pairs at gap three specified in the paper and performs simultaneous shortening.",
+      "definitions": "fix tests p+3 for a negative vector when the local vector is positive, and p−3 for a positive vector when it is negative. shorten preserves direction and maps length two to one.",
+      "dependencies": "The frozen target imports three Mathlib modules. Adamaszek’s Definition 7.1 and Lemma 7.2 identify the quotient vertices and their disjoint directed cycles. The complete later Lean proof is TrureTuring’s HardSquareNecklacePeriod.result at 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+      "hypotheses": "Facing post-turn adjacent gaps were previously away-facing and grow by at least two from a positive odd gap. Alternate post-turn gaps remain positive. Thus a facing arc of length three cannot contain intervening stones.",
+      "nonvacuity": "An initially away-facing gap one with vectors −1 and +1 produces a facing gap three after JUMP and TURN. Both new vectors are shortened.",
+      "quantifiers": "Each site reads the same post-turn configuration M.",
+      "scope_and_credit": "Michał Adamaszek proposed Conjecture 7.4 and reported experimental verification for even n ≤ 36 in arXiv:1202.1655v2. The Omega Institute’s TrureTuring project proved the full return theorem in the pinned Lean declaration HardSquareNecklacePeriod.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=4 the modular formulas still encode both complementary arcs and all circle isometries between integer-site representatives.",
+      "clause": "isometry-classes",
+      "conclusion": "Rotations preserve gaps and signs. Reflection reverses order and both signs. TURN commutes with vector negation and JUMP and FIX respect the reflected arc.",
+      "definitions": "DihedralGroup n supplies the rotations q↦q+c and the reflections q↦−q+c. Reflection negates the signed tangent vector.",
+      "dependencies": "The frozen target imports three Mathlib modules. Adamaszek’s Definition 7.1 and Lemma 7.2 identify the quotient vertices and their disjoint directed cycles. The complete later Lean proof is TrureTuring’s HardSquareNecklacePeriod.result at 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+      "hypotheses": "An isometry between legal integer-site configurations has an integer translation parameter because it sends an occupied integer site to another one.",
+      "nonvacuity": "Identity rotation is always available, and the later proof constructs a rotation for every return.",
+      "quantifiers": "The endpoint can be any isometric representative of the initial necklace.",
+      "scope_and_credit": "Michał Adamaszek proposed Conjecture 7.4 and reported experimental verification for even n ≤ 36 in arXiv:1202.1655v2. The Omega Institute’s TrureTuring project proved the full return theorem in the pinned Lean declaration HardSquareNecklacePeriod.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty graphs have no cycles and the legal-configuration quantifier then has no instances. At n=4*k the period-one class satisfies the return.",
+      "clause": "common-return-time",
+      "conclusion": "On a directed cycle of length d, the return after L steps is equivalent to d dividing L. Lemma 7.2 makes this equivalence valid for every vertex.",
+      "definitions": "necklaceT composes fix with jumpTurn. Function.iterate repeats precisely that map on representatives.",
+      "dependencies": "The frozen target imports three Mathlib modules. Adamaszek’s Definition 7.1 and Lemma 7.2 identify the quotient vertices and their disjoint directed cycles. The complete later Lean proof is TrureTuring’s HardSquareNecklacePeriod.result at 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+      "hypotheses": "Legal support and the alternating gap bounds imply n ≥ 4*k, so natural subtraction agrees with n−3k and yields a positive exponent.",
+      "nonvacuity": "The proof gives an isometric return for all even circumferences in the feasible range, including the first case n=4, k=1.",
+      "quantifiers": "For every legal input, the same exponent n−3k applies at each pair (k,n).",
+      "scope_and_credit": "Michał Adamaszek proposed Conjecture 7.4 and reported experimental verification for even n ≤ 36 in arXiv:1202.1655v2. The Omega Institute’s TrureTuring project proved the full return theorem in the pinned Lean declaration HardSquareNecklacePeriod.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "05d5d6609324752d2c6da14e9bf376920215fb41bd04048243f076793fe9ee18",
+  "repository": "lean4human/L4H-20261209-010140-1DA8-HardSquareNecklaceCycleLengths",
+  "reviewer_operation": "site-review-PQ2_0OM0ovgxBb6RdD5QcjP49QwmJ1VubvMj9-Xixro",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paired arcs in the source are integral and alternate in orientation. Normalizing one stone to zero makes all stones integer sites, and every isometry between such configurations has an integral translation parameter. The Lean encoding preserves the entire pair domain and the three-stage map: positive jumped gaps give unique inflow, and every facing post-turn gap of length three is adjacent. Reflection negates the directions. Lemma 7.2 implies that all quotient vertices lie on directed cycles, so return at the positive common time is equivalent to cycle-length divisibility. The exponent is positive by the alternating minimum gaps three and one. The original conjecture and finite experiments belong to Michał Adamaszek. The later affirmative Lean proof belongs to The Omega Institute’s TrureTuring project.",
+  "source_digest": "a3bbadf6b29937aaefca14918626e099f8e61327a8cb68828fb8512484b49e7b",
+  "target_id": "proposition"
+}

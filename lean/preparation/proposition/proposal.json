@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive even integer and $k$ a positive integer.",
+      "id": "domain-and-stones",
+      "lean_fragment": "∀ n k : ℕ, Even n → 1 ≤ k → ∀ N : Config n, IsNecklace k N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $d=3$ both vectors then have length one.",
+      "id": "consecutive-pair-rules",
+      "lean_fragment": "(v.positive ↔ ¬ w.positive) ∧\n  (¬ v.positive → w.positive → Odd d) ∧\n  (v.positive → ¬ w.positive → Odd (d + v.length + w.length))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$T$ first moves all stones simultaneously by their signed vectors.",
+      "id": "jump-and-turn",
+      "lean_fragment": "q = a.1 + (a.2.value : ZMod n)\n  then some (Classical.choose h).2.turn",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All shortening decisions use the same post-turn configuration.",
+      "id": "simultaneous-fix",
+      "lean_fragment": "then some v.shorten else some v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A reflection reverses the sign of every carried vector.",
+      "id": "isometry-classes",
+      "lean_fragment": "| .r c => fun q => N (q - c)\n  | .sr c => fun q => (N (-q + c)).map Vec.negate",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, does $T^{n-3k}$ return every legal $(k,n)$-necklace to its isometry class?",
+      "id": "common-return-time",
+      "lean_fragment": "∃ g : DihedralGroup n, (necklaceT n)^[n - 3 * k] N = g • N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1ea6c08745f06f90a6d4346e5459a312dc670dd2",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full common-return statement in Conjecture 7.4 using the simultaneous dynamics and rotation or reflection of the initial configuration.",
+      "credit": "Michał Adamaszek proposed Conjecture 7.4 and reported experimental verification for even n ≤ 36 in arXiv:1202.1655v2. The Omega Institute’s TrureTuring project proved the full return theorem in the pinned Lean declaration HardSquareNecklacePeriod.result.",
+      "motivation": "The necklace graph encodes pattern dynamics. In the paper, Theorems 7.5 and 7.6 relate common multiples of necklace cycles to denominators of hard-square cylinder generating functions.",
+      "statement": "Let $n$ be a positive even integer and $k$ a positive integer. In the directed graph $\\operatorname{Neck}(k,n)$ defined below, does the length of every directed cycle divide $n-3k$? Equivalently, does $T^{n-3k}$ return every legal $(k,n)$-necklace to its isometry class?",
+      "title": "Adamaszek’s Conjecture 7.4 on the lengths of hard-square necklace cycles"
+    },
+    "zh": {
+      "contribution": "目标形式化猜想 7.4 的完整返回命题。每条合法项链在三阶段同步变换迭代 n−3k 次后，回到其在旋转与反射下的等距类。",
+      "credit": "Michał Adamaszek 在 arXiv:1202.1655v2 提出猜想 7.4，并报告对 n≤36 的偶周长做了实验验证。Omega Institute 的 TrureTuring 项目在固定提交 780a0667dd08f5c8c192a3aac162200c3af08b9a 的 HardSquareNecklacePeriod.result 给出完整 Lean 证明。",
+      "motivation": "项链图编码模式的变换。原文定理 7.5 和 7.6 将项链循环长度的公倍数与硬方格圆柱生成函数的分母联系起来。",
+      "statement": "设 $n$ 为正偶数，$k$ 为正整数。在下文定义的有向图 $\\operatorname{Neck}(k,n)$ 中，每个有向循环的长度是否都整除 $n-3k$？等价地，对每条合法的 $(k,n)$ 项链，$T^{n-3k}$ 是否都将它送回其等距类？",
+      "title": "Adamaszek 猜想 7.4：硬方格项链的循环长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-010140-1DA8-HardSquareNecklaceCycleLengths",
+  "review_scope": {
+    "boundary_cases": "Lemma 7.2 gives the least circumference n=4*k for any positive k. If n<4*k the graph is empty. At n=4*k the alternating gaps three and one give the single loop of Lemma 7.3.",
+    "correspondence": {
+      "conclusion": "The n−3*k iterate of necklaceT sends each legal configuration to a dihedral image of itself, expressing return to the same source vertex.",
+      "correspondence": "Integral gaps let a chosen stone be rotated to the origin and the circle be represented in ZMod n. Lean includes the wraparound arc and both types of isometry and models all three stages of the step. By Lemma 7.2 a vertex returns after L steps exactly when its directed cycle length divides L.",
+      "definitions": "A legal necklace has 2*k distinct stones, signed tangent vectors of lengths one or two, and the alternating clockwise gap rules of pp. 12–13. Definition 7.1 takes circle isometry classes as vertices, with the edge induced by simultaneous JUMP, TURN, and FIX.",
+      "hypotheses": "n is a positive even integer and k is any positive integer. Even n and 1 ≤ k are explicit in Lean, and 0 < n and legality are in IsNecklace. Legal configurations exist exactly for 1 ≤ k ≤ n/4.",
+      "reviewer": "site-review-PQ2_0OM0ovgxBb6RdD5QcjP49QwmJ1VubvMj9-Xixro",
+      "scope": "The full Conjecture 7.4 for every positive even circumference and every positive k. Theorem 7.6 supplies a separate implication to the two generating-function identities of Conjecture 1.4.",
+      "source_statement": "Section 7, Conjecture 7.4, p. 14 of arXiv:1202.1655v2 states that the length of every cycle in Neck(k,n) divides n−3k and gives T^(n−3k)N=N on necklace classes as its equivalent form."
+    },
+    "dependencies": "The frozen target imports three Mathlib modules. Adamaszek’s Definition 7.1 and Lemma 7.2 identify the quotient vertices and their disjoint directed cycles. The complete later Lean proof is TrureTuring’s HardSquareNecklacePeriod.result at 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+    "domains": "Natural circumference n and half-count k, finite modular sites ZMod n, and four signed vector values. The conclusion concerns equivalence under all circle isometries.",
+    "nonvacuity": "For every feasible n,k, set all vector lengths to one and alternate facing gaps three with away-facing gaps one, adding the even excess n−4*k to one away-facing gap.",
+    "preparer": "site-publication-1ea6c08745f06f90a6d4346e5459a312dc670dd2",
+    "reviewer": "site-review-PQ2_0OM0ovgxBb6RdD5QcjP49QwmJ1VubvMj9-Xixro",
+    "source_sha256": "a3bbadf6b29937aaefca14918626e099f8e61327a8cb68828fb8512484b49e7b",
+    "target_digest": "77a597bf0b0e670d8ff27f67b7279a66a96d6761fbcbe93f0c4cb070d28424ec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michal Adamaszek"
+    ],
+    "locator": "Section 7, Conjecture 7.4, p. 14, with the necklace definition on pp. 12–13 and Definition 7.1 and Lemma 7.2 on pp. 13–14.",
+    "path": "README.md",
+    "prior_credit": "Michal Adamaszek posed Conjecture 7.4 and reported experimental checks for even n ≤ 36. TrureTuring resolves the full conjecture in the affirmative in HardSquareNecklacePeriod.result at commit 780a0667dd08f5c8c192a3aac162200c3af08b9a. The repository Blueprint records the resolution and outlines the proof. The Lean theorem gives the stated return up to a circle isometry and constructs a rotation as witness.",
+    "revision": "1ea6c08745f06f90a6d4346e5459a312dc670dd2",
+    "sha256": "a3bbadf6b29937aaefca14918626e099f8e61327a8cb68828fb8512484b49e7b"
+  },
+  "source_digest": "a3bbadf6b29937aaefca14918626e099f8e61327a8cb68828fb8512484b49e7b",
+  "sources": {
+    "README.md": {
+      "sha256": "a3bbadf6b29937aaefca14918626e099f8e61327a8cb68828fb8512484b49e7b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.SpecificGroups.Dihedral\nimport Mathlib.Data.Finset.Sort\nimport Mathlib.Algebra.Ring.Periodic\n\n/- Copyright 2026 The Omega Institute\n   SPDX-License-Identifier: Apache-2.0\n   Definitions adapted from TrureTuring commit 780a0667dd08f5c8c192a3aac162200c3af08b9a.\n   The definitions below specify the topic proposition. -/\n\n/-- Signed tangent vectors on the circle. -/\ninductive D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.Vec where\n  | negTwo | negOne | posOne | posTwo\n\nopen D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod\n\ndef D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.Vec.value : Vec → ℤ\n  | negTwo => -2 | negOne => -1 | posOne => 1 | posTwo => 2\ndef D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.Vec.length : Vec → ℤ\n  | negTwo | posTwo => 2\n  | negOne | posOne => 1\ndef D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.Vec.positive : Vec → Prop\n  | posOne | posTwo => True\n  | negOne | negTwo => False\nprivate instance (v : Vec) : Decidable v.positive := by cases v <;> simp [Vec.positive] <;> infer_instance\ndef D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.Vec.turn : Vec → Vec\n  | negTwo => posOne | negOne => posTwo | posOne => negTwo | posTwo => negOne\ndef D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.Vec.negate : Vec → Vec\n  | negTwo => posTwo | negOne => posOne | posOne => negOne | posTwo => negTwo\ndef D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.Vec.shorten : Vec → Vec\n  | negTwo => negOne | posTwo => posOne | v => v\n\n/-- A position modulo the circumference carries an optional stone vector. -/\nabbrev D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.Config (n : ℕ) := ZMod n → Option Vec\ndef D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.HasStone {n : ℕ} (N : Config n) (p : ZMod n) : Prop := ∃ v, N p = some v\ndef D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.clockwiseDistance {n : ℕ} (p q : ZMod n) : ℕ := (q - p).val\ndef D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.Consecutive {n : ℕ} (N : Config n) (p q : ZMod n) : Prop :=\n  p ≠ q ∧ HasStone N p ∧ HasStone N q ∧\n    ∀ r, 0 < clockwiseDistance p r →\n      clockwiseDistance p r < clockwiseDistance p q → N r = none\ndef D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.PairAdmissible (d : ℤ) (v w : Vec) : Prop :=\n  0 < d ∧\n  (v.positive ↔ ¬ w.positive) ∧\n  (¬ v.positive → w.positive → Odd d) ∧\n  (v.positive → ¬ w.positive → Odd (d + v.length + w.length)) ∧\n  (v.positive → ¬ w.positive →\n    3 ≤ d ∧ (d = 3 → v.length = 1 ∧ w.length = 1))\ndef D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.IsNecklace {n : ℕ} (k : ℕ) (N : Config n) : Prop :=\n  0 < n ∧\n  (∃ S : Finset (ZMod n), S.card = 2 * k ∧ ∀ p, p ∈ S ↔ HasStone N p) ∧\n  ∀ p q v w, Consecutive N p q → N p = some v → N q = some w →\n    PairAdmissible (clockwiseDistance p q : ℤ) v w\nnoncomputable def D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.jumpTurn (n : ℕ) (N : Config n) : Config n := by\n  classical\n  exact fun q =>\n  if h : ∃ a : ZMod n × Vec, N a.1 = some a.2 ∧ q = a.1 + (a.2.value : ZMod n)\n  then some (Classical.choose h).2.turn\n  else none\nnoncomputable def D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.fix (n : ℕ) (M : Config n) : Config n := by\n  classical\n  exact fun p =>\n  match M p with\n  | none => none\n  | some v =>\n    if (if v.positive then\n        ∃ w, M (p + 3) = some w ∧ ¬ w.positive\n      else ∃ w, M (p - 3) = some w ∧ w.positive)\n    then some v.shorten else some v\nnoncomputable def D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.necklaceT (n : ℕ) (N : Config n) : Config n :=\n  fix n (jumpTurn n N)\ndef D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.circleIsometryAct {n : ℕ} (g : DihedralGroup n) (N : Config n) : Config n :=\n  match g with\n  | .r c => fun q => N (q - c)\n  | .sr c => fun q => (N (-q + c)).map Vec.negate\ninstance D5.S3.StatisticalMechanics.HardCore.HardSquareNecklacePeriod.circleIsometrySMul {n : ℕ} : SMul (DihedralGroup n) (Config n) := ⟨circleIsometryAct⟩\n\n/-- Adamaszek, arXiv:1202.1655v2, §7, Conjecture 7.4, in its return-time form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, Even n → 1 ≤ k → ∀ N : Config n, IsNecklace k N →\n    ∃ g : DihedralGroup n, (necklaceT n)^[n - 3 * k] N = g • N\n",
+    "state": "preparing",
+    "target_digest": "77a597bf0b0e670d8ff27f67b7279a66a96d6761fbcbe93f0c4cb070d28424ec"
+  },
+  "target_id": "proposition"
+}
